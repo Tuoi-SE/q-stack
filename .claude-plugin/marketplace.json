@@ -9,7 +9,7 @@
     {
       "name": "q-stack",
       "source": "./",
-      "description": "One workflow from request to pull request, built from Matt Pocock's skills and Lauren Tan's pstack: understand, split, build, prove on the real app, review, hand over."
+      "description": "One workflow from request to pull request, built from Matt Pocock's skills and Lauren Tan's pstack: grill, spec, tickets, build, prove on the real app, review, open a pull request."
     }
   ]
 }
