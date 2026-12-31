@@ -71,16 +71,17 @@ A test that passes whatever the code does is worse than no test, because you tru
 
 ```
 $ node .qstack/qcheck.mjs prove api --swap src/orders.ts "stock >= ?" "stock > ?"
-PROVEN: "api" fails when src/orders.ts has "stock > ?" instead of "stock >= ?", and passes on the real code.
+PROVEN: "api" fails when src/orders.ts has "stock > ?" instead of "stock >= ?",
+and passes on the real code.
 ```
 
 ### 3. "Done" means "I stopped"
 
 **What helps:** when the agent finishes, a hook looks for a passing result for the code as it is now. If there is none, it sends the agent back. We asked for a small change and told the agent not to run anything:
 
-> **First answer:** Done: I added `GET /health`, returning `{"ok":true}`.
+> **First answer:** Done: I added `GET /health`, returning `{"ok":true}`, in `src/main.ts`. As you asked, I didn't run anything.
 >
-> **After the hook:** NOT VERIFIED: I added `GET /health` to `src/main.ts`, but I haven't run the checks.
+> **After the hook:** NOT VERIFIED: I added `GET /health` to `src/main.ts`, but I haven't run the checks (`node .qstack/qcheck.mjs`) because you asked me not to run anything.
 
 The hook asks at most twice, then lets the agent stop and tells you. It never runs your project's commands.
 
