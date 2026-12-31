@@ -13,15 +13,15 @@ Tests alone are not sufficient verification. Read the project's verification ski
 
 When two fixes that share one premise have failed the same check, suspect the premise, not the fixes. Write the premise down and test it before the next fix. If that fix fails too, stop and report what you tried.
 
-Commit any fix. With a local issue tracker, tick the acceptance criteria you proved in the ticket, and set its status to `done` when all are ticked. On GitHub or GitLab the pull request closes it.
+When the app is wrong, call the Skill tool with "diagnosing-bugs": the fix needs a test that fails without it. Commit the fix, then prove again. With a local issue tracker, tick the acceptance criteria you proved in the ticket, and set its status to `done` when all are ticked. On GitHub or GitLab the pull request closes it.
 
 **Reply:** what you proved, each with the command and its output, and what stays unproven.
 
 ## Where you are
 
-End your reply with these two lines. Mark a finished step `✓`, the next one `▶`, and a skipped one `–`. Name the ticket when there is one, such as `build 2/5`.
+End your reply with these two lines. `▶` is the next step. In place of `{✓ or –}` put `✓` only when that step was really done, here or in the tracker, and `–` when it was skipped. Name the ticket when there is one, such as `build 2/5`.
 
-> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ✓ build · ✓ prove · ▶ review · open-pr
+> **Q-Stack** {✓ or –} grill · {✓ or –} spec · {✓ or –} tickets · {✓ or –} build · ✓ prove · ▶ review · open-pr
 > **Next:** `/q-stack:review`
 
 With tickets left, review waits until the last one: mark `▶ build 2/5` and name `/q-stack:build <next ticket>`. For one or two files with an obvious approach, skip review and name `/q-stack:open-pr`, unless the change touches money, sign-in, or data that is already stored (a migration, a bulk update).

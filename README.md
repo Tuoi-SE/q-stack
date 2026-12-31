@@ -85,17 +85,15 @@ The session gets long, and early decisions get lost.
 
 ### 3. The tests pass, and the app is broken
 
-Our orders API runs its migrations again at every start. Add a column the obvious way and every unit test passes. Then the app crashes the second time it starts.
+We added a note field to orders, and all 8 tests passed.
 
-**`prove` runs the app the way a user does**, and says what it could not prove:
+**`prove` runs the app the way a user does.** In one of our three runs it sent a note over the network in two pieces, cut in the middle of an emoji:
 
-> | What was proved | Observed |
-> |---|---|
-> | 20 parallel cancels of order 1 | All returned 200; stock went from 7 to 9, once |
-> | Rollback to `main` on the new database | `main` read the cancelled order and created a new one |
-> | Stock update forced to fail | 500, and the order stayed uncancelled |
->
-> **Still unproven:** I used a small database made by `main`, not a copy of real data.
+> Before the fix, `"tea 🫖 please"` came back as `"tea ��� please"`; afterwards it came back intact.
+
+The request had answered 201 all along. Letters like `ơ` and `é` can break the same way. The other two runs missed this bug, so `prove` lowers the risk and doesn't remove it. It also says what it could not prove:
+
+> I haven't run this against a copy of real production data.
 
 ### 4. The agent marks its own homework
 
@@ -114,9 +112,12 @@ Claude Sonnet 5.6 added a note field to the orders API. A separate script checke
 | `flow` | 1 | 1 | 1 | 0.65 USD | 206 s |
 | `flow`, with that skill | 1 | 1 | 1 | 0.65 USD | 117 s |
 
-These are few runs on one small app, measured on version 0.3. On 0.4 we typed all seven steps once, for a feature split into two tickets. The result passed a separate check, and each step named the right next one.
+These are few runs on one small app, measured on version 0.3. On 0.4 we also ran, once each:
 
-Not tested yet: a real project, `build-all`, and `open-pr` with a real remote.
+- **All seven steps by hand**, for a feature split into two tickets.
+- **`build-all`** on three tickets, two of them side by side. It took 7 minutes and 1.81 USD.
+
+Both results passed a separate check. Not tested yet: a real project, and a pull request on the real GitHub. For that step we used a stand-in.
 
 An [independent test](https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse) of the two original packs on 15 bug fixes found no clear gain either. It ran without a person, and much of what these skills do is ask you questions.
 
