@@ -1,19 +1,17 @@
 # Dùng Q-Stack cho dự án của bạn
 
-Q-Stack gồm 5 lệnh cho Claude Code và một script tên `qcheck`. Mục đích chính: **không để agent báo "xong" khi app vẫn lỗi.**
+Q-Stack là một quy trình cho Claude Code, đi từ yêu cầu tới pull request. Nó được ghép từ [bộ skill của Matt Pocock](https://github.com/mattpocock/skills) và [pstack của Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack). Phần lớn chữ được chép nguyên văn. [Nguồn của từng skill](docs/attribution.md).
 
-**Chưa có số liệu nào cho thấy Q-Stack tốt hơn khi không dùng.** Đây là bản đầu tiên, mới thử trên một API mẫu.
-
-## Cần có
-
-- macOS hoặc Linux
-- Dự án dùng Git
-- Node.js 20 trở lên để chạy script (mới thử trên bản 24)
-- Một database dành riêng cho test (trong Docker hoặc trên máy của bạn). Không dùng database thật.
+Matt mạnh trước khi viết code: hỏi cho rõ, chia việc. Lauren mạnh sau khi viết code: chạy app thật, cố phá. Quy trình lấy nửa đầu của Matt và nửa sau của Lauren.
 
 ## Cài
 
-Chạy lần lượt hai lệnh này trong Terminal:
+Nếu bạn đã có bộ của Matt hoặc pstack, hãy tắt bộ đó trước, nếu không mỗi skill sẽ có hai bản:
+
+- Cài dạng plugin: tắt ở nơi bạn đã cài. Nếu cài bằng dòng lệnh, xem tên bằng `claude plugin list` rồi chạy `claude plugin disable <tên>`.
+- Cài bằng `npx skills`: skill nằm trong `~/.claude/skills`. Chuyển các thư mục trùng tên ra chỗ khác.
+
+Rồi cài Q-Stack bằng hai lệnh:
 
 ```bash
 claude plugin marketplace add Tuoi-SE/q-stack
@@ -23,70 +21,79 @@ claude plugin marketplace add Tuoi-SE/q-stack
 claude plugin install q-stack@q-stack
 ```
 
-Sau đó mở phiên Claude Code mới trong thư mục dự án của bạn.
+Mở phiên Claude Code mới trong thư mục dự án và chạy một lần:
+
+```
+/q-stack:setup
+```
+
+Lệnh này hỏi bạn quản lý công việc ở đâu (GitHub, GitLab hay file trong máy), và đề nghị tạo một skill biết chạy app thật của bạn. **Nên đồng ý**, vì bước 5 dựa vào nó, và đó là cách bắt lỗi "test qua mà app vẫn hỏng".
 
 ## Dùng hằng ngày
 
-| Khi nào | Gõ |
+Có bảy bước, mỗi bước một lệnh. Bước 1 đến 3 là của Matt. Từ bước 5 trở đi phần lớn là của Lauren.
+
+| | Gõ | Làm gì | Của ai |
+|---|---|---|---|
+| 1 | `/q-stack:grill <ý tưởng>` | Hỏi bạn tới khi rõ. **Bạn chốt** | Matt |
+| 2 | `/q-stack:spec` | Viết lại những gì đã chốt | Matt |
+| 3 | `/q-stack:tickets` | Chia thành việc nhỏ, có thứ tự. **Bạn duyệt** | Matt |
+| 4 | `/q-stack:build <việc>` | Phác thiết kế, viết test, viết code. Nếu là lỗi thì tái hiện lỗi trước | Cả hai |
+| 5 | `/q-stack:prove` | Chạy app thật. Test xanh chưa tính là xong | Lauren |
+| 6 | `/q-stack:review` | Soát theo tiêu chuẩn và yêu cầu (Matt), rồi cố phá (Lauren) | Cả hai |
+| 7 | `/q-stack:open-pr` | Tìm chỗ khác có thể hỏng theo, mở pull request. **Bạn gộp** | Cả hai |
+
+### Biết mình đang ở đâu
+
+Cuối mỗi bước luôn có hai dòng này:
+
+> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ▶ build 2/5 · prove · review · open-pr
+> **Next:** `/q-stack:build 02`
+
+`✓` là đã xong, `▶` là bước kế tiếp, `–` là bước được bỏ qua. Dòng `Next` là lệnh cần gõ tiếp. Khi quay lại sau vài ngày hoặc mở phiên mới, gõ `/q-stack:where`: nó xem nhánh, việc và pull request rồi báo bạn đang ở đâu.
+
+### Không phải lúc nào cũng đi đủ bảy bước
+
+| Việc | Đi các bước |
 |---|---|
-| Lần đầu trong dự án | `/q-stack:q-init` |
-| Thêm tính năng, hoặc yêu cầu chưa rõ | `/q-stack:q-plan` rồi mô tả điều bạn muốn |
-| Làm một việc nhỏ, đã rõ | `/q-stack:q-build` rồi mô tả |
-| Có lỗi | `/q-stack:q-debug` rồi mô tả lỗi |
-| Trước khi đưa vào nhánh chính | `/q-stack:q-review` |
+| **Nhỏ:** một hai file, cách làm đã rõ | build → prove → open-pr |
+| **Vừa:** xong trong một phiên | grill → build → prove → review → open-pr |
+| **Lớn:** cần nhiều phiên | Đủ bảy bước, mỗi việc nhỏ một lần build và prove |
 
-Trừ `q-init`, Claude cũng có thể tự chọn lệnh phù hợp khi bạn nói bình thường.
+Việc nhỏ mà đụng tới tiền, đăng nhập hoặc dữ liệu đã lưu thì thêm `review`.
 
-**Một tính năng thường đi như sau:** `q-plan` → bạn đọc kế hoạch và trả lời "ok" → `q-build` → `q-review`.
+### Muốn nó tự đi
 
-## Đọc kết quả
-
-| Bạn thấy | Nghĩa là |
-|---|---|
-| `VERIFIED` | Mọi kiểm tra tự động đã qua trên đúng code hiện tại, và test mới đã được thử là biết báo lỗi |
-| `NOT VERIFIED` hoặc `CHƯA KIỂM CHỨNG` | Chưa xong. Lý do nằm ngay bên dưới |
-| `NEEDS_HUMAN` | Máy không kiểm tra được, bạn phải tự xem |
-| `WARNING` | Vẫn qua, nhưng có điều bạn nên đọc |
-
-Tự kiểm tra bất cứ lúc nào:
-
-```bash
-node .qstack/qcheck.mjs
+```
+/q-stack:flow Đơn hàng có thêm ghi chú, tối đa 200 ký tự.
 ```
 
-## Q-Stack thêm gì vào dự án
+Lệnh này tự xem việc nhỏ hay lớn, tự đi các bước cần thiết, và chỉ dừng chờ bạn ở ba chỗ in đậm trong bảng trên. Nó báo vị trí khi dừng, còn giữa chừng thì không chắc. Muốn thấy rõ từng bước, hãy gõ từng lệnh.
 
-- `.qstack/checks.json`: danh sách lệnh kiểm tra. Bạn sửa được, nên đưa vào Git.
-- `.qstack/qcheck.mjs`: script kiểm tra, nên đưa vào Git.
-- `.qstack/plan.md`: kế hoạch gần nhất.
-- Có thể thêm một test gọi API thật.
+## Lệnh lẻ hay dùng
 
-Q-Stack không tự commit và không tự đẩy code lên mạng.
+| Khi nào | Gõ |
+|---|---|
+| Không biết đang ở đâu, hoặc không biết dùng gì | `/q-stack:where` |
+| Muốn hiểu một phần code | `/q-stack:explain` |
+| Không hiểu câu trả lời vừa rồi | `/q-stack:wait-what` |
+| Soát một nhánh có sẵn | `/q-stack:review` |
+| Ý tưởng chưa thành dự án | `/q-stack:grill-me` |
+| Phiên vừa rồi có trục trặc | `/q-stack:retro` |
+| Cùng một lỗi lặp lại | `/q-stack:correct` |
 
-## Điều nó không làm được
+## Nên biết
 
-- **`VERIFIED` không có nghĩa là hết lỗi.** Nó chỉ chắc với những gì test có kiểm tra.
-- Mỗi phiên, script chỉ bắt buộc **một** lần chứng minh test biết báo lỗi, dù có nhiều test mới. Skill yêu cầu agent làm cho từng test, nhưng script chưa ép được.
-- Script chống nhầm lẫn, không chống được agent cố tình gian lận. Vì vậy hãy đọc các dòng `WARNING`.
-- Nếu máy ngủ giữa lúc kiểm tra, kết quả có thể báo hết giờ. Chạy lại là được.
-- Hook chỉ nhắc tối đa 2 lần mỗi tin nhắn, rồi để agent dừng và báo cho bạn.
-
-## Dùng chung với các skill khác
-
-Nếu bạn cũng cài skill của Matt Pocock, các skill `tdd`, `diagnosing-bugs` và `code-review` trùng việc với Q-Stack. Khi bạn nói bình thường, Claude có thể chọn bộ kia. Muốn chắc chắn dùng Q-Stack thì gõ rõ lệnh `/q-stack:...`.
+- Quy trình tốn hơn hỏi Claude bình thường. Số đo nằm trong [README](README.md#does-it-work).
+- Agent tạo nhánh riêng và tự commit vào đó. Nó không tự gộp vào nhánh chính.
+- Đây là bản chép ngày 31/12/2026, không tự cập nhật theo hai bộ gốc.
 
 ## Cập nhật hoặc gỡ
-
-Cập nhật Q-Stack, rồi chạy lại `/q-stack:q-init` để cập nhật script trong dự án:
 
 ```bash
 claude plugin marketplace update q-stack && claude plugin update q-stack@q-stack
 ```
 
-Để gỡ:
-
 ```bash
 claude plugin uninstall q-stack@q-stack
 ```
-
-Sau đó xoá thư mục `.qstack/` trong dự án nếu không cần nữa.

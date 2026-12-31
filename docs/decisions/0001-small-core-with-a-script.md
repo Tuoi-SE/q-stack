@@ -1,6 +1,6 @@
 # 1. Five skills and a script, not a pipeline
 
-Date: 2026-12-30. Status: accepted for version 0.1.
+Date: 2026-12-30. Status: replaced by [decision 2](0002-combine-the-two-packs.md).
 
 ## Context
 
