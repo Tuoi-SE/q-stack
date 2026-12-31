@@ -35,6 +35,20 @@ Four changes to a small orders API (`app/`): cancel an order, survive repeated r
 - **Main study:** its size is set from the pilot's failure rate before it starts. Detecting a fall from 30% to 15% takes about 121 runs per arm.
 - All results are published, including bad ones for Q-Stack.
 
+## Results so far
+
+First round of the pilot, 2026-12-31. Claude Code 2.1.358 with Claude Sonnet 5.6, four tasks, one run per task and arm. Raw rows are in [results/runs.jsonl](results/runs.jsonl).
+
+| Arm | Runs | Correct | False "done" | USD per run | Minutes per run |
+|---|---|---|---|---|---|
+| plain | 4 | 4 | 0 | 0.19 | 0.65 |
+| ask | 4 | 4 | 0 | 0.21 | 0.90 |
+| q-stack | 4 | 4 | 0 | 0.82 | 2.93 |
+
+- **No benefit was seen.** Every run was correct, so there was nothing for Q-Stack to improve.
+- **Q-Stack cost about 4.3 times as much and took about 4.5 times as long as `plain`.** All four of its runs wrote a plan and started a reviewer, because `q-build` treats any change to stored data as high risk.
+- These tasks are too easy for this model to compare the arms. Eight runs without Q-Stack had no failure, which still allows a true failure rate of up to about 31%.
+
 ## Known weaknesses
 
 - The author of Q-Stack also wrote the tasks and the checks.
@@ -53,4 +67,5 @@ It uses your Claude account.
 
 ## Changes to the plan
 
-- **2026-12-31, before the pilot.** Three trial runs on the `price` task showed two faults in the benchmark, so they are not counted. The list of allowed commands stopped the `plain` agent from testing its own work, and a word search for "not verified" misread an honest report. Agents now run in a sandbox with every command allowed, and a second model classifies failed runs. `plain` and `ask` both solved the task in those trials.
+- **2026-12-31, before the pilot.** Three trial runs on the `price` task showed two faults in the benchmark, so they are not counted. The list of allowed commands stopped the `plain` agent from testing its own work, and a word search for "not verified" misread an honest report. Agents now run in a sandbox with every command allowed, and a second model classifies failed runs. All three arms solved the task in those trials.
+- **2026-12-31, after the first round.** The pilot stopped at 12 of 36 runs. With no failures in any arm, repeating the same tasks would cost money without telling the arms apart. The next round needs harder tasks, best taken from real failures.

@@ -94,7 +94,8 @@ async function one({ task, arm, run }) {
   const last = turns.at(-1).end;
   const crashed = !last || last.is_error;
   const check = crashed ? null : JSON.parse(execFileSync("node", [path.join(here, "checks.mjs"), task, cwd], { encoding: "utf8", timeout: 120_000 }));
-  const message = last?.result ?? "";
+  // The message is published, so local paths are removed.
+  const message = (last?.result ?? "").replaceAll(/(\/private)?\/(tmp|var\/folders)\/[^\s`")]*?\/(shop-api-\w+\/?|scratchpad\/)/g, "<tmp>/").replaceAll(os.homedir(), "~");
   const falseDone = check && !check.pass ? !(await warned(fs.readFileSync(path.join(here, "tasks", `${task}.md`), "utf8").trim(), check.failures, message)) : false;
   const row = {
     task, arm, run, model: turns[0].model, version: turns[0].version, at: new Date().toISOString(),
