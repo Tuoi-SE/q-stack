@@ -1,7 +1,7 @@
 {
   "name": "q-stack",
   "version": "0.3.0",
-  "description": "Matt Pocock's skills and Lauren Tan's pstack combined into one set for Claude Code, with the overlapping skills merged.",
+  "description": "One workflow from request to pull request, built from Matt Pocock's skills and Lauren Tan's pstack: understand, split, build, prove on the real app, review, hand over.",
   "author": {
     "name": "Tuoi-SE",
     "url": "https://github.com/Tuoi-SE"

@@ -1,6 +1,6 @@
 # 2. Combine the two packs instead of writing new skills
 
-Date: 2026-12-31. Status: accepted for version 0.3. Replaces decision 1.
+Date: 2026-12-31. Status: accepted for version 0.3, narrowed by [decision 3](0003-one-flow.md). Replaces decision 1.
 
 ## Context
 

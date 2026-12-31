@@ -145,7 +145,7 @@ If a correct seam exists:
 
 Required before declaring done:
 
-- [ ] Verified on the same surface where the user saw it. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
+- [ ] Verified on the same surface where the user saw it, with the project's verification skill (`.claude/skills/verify-*/SKILL.md`) when there is one. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
 - [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)

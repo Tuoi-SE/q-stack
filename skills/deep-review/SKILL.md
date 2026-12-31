@@ -77,17 +77,17 @@ Issue the sub-agent calls together, in the foreground, and aggregate the reports
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."
 
-**Break sub-agent**: give it a git worktree of its own with the scope's uncommitted changes copied in, both diff commands, the intent of the change (from the user's message, the commits, and the PR description; ask the user when it is unclear), and this brief:
+**Break sub-agent**: give it a git worktree of its own with the scope's uncommitted changes copied in, both diff commands, the intent of the change (from the user's message, the commits, and the PR description; ask the user when it is unclear), the path of the project's verification skill (`.claude/skills/verify-*/SKILL.md`) when there is one, and this brief:
 
 > Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
 
-One adversary is the default. When the change is contested or high-risk, or the user asks for several models, run Phase A steps 3 and 4 and Phase B of the **arena** skill (read `../arena/SKILL.md`) instead, reading the `interrogate reviewers` line in place of `arena runners`.
+One adversary is the default. When the change is contested or high-risk, or the user asks for several models, spawn two or more in parallel with the same brief, each in its own worktree and on its own model when the user asks for several.
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
 ### 5. Verify the Break findings
 
-Verify each finding by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause.
+Verify each finding by rerunning its command. Keep a finding when the output shows the failure and the failure breaks the intent. Drop the rest. Merge findings that share a root cause. Then clean up the worktrees.
 
 ### 6. Aggregate
 

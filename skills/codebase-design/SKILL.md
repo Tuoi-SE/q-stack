@@ -12,7 +12,7 @@ Design **deep modules**: a lot of behaviour behind a small interface, placed at 
 
 Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 
-For a large or contested design, run the **arena** skill (read `../arena/SKILL.md`) instead of sketching alone.
+For a large or contested design, follow [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md) instead of sketching alone.
 
 ## Glossary
 

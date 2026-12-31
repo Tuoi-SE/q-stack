@@ -8,8 +8,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const skills = fs.readdirSync(path.join(root, "skills"));
 const read = (...parts) => fs.readFileSync(path.join(root, ...parts), "utf8");
 const header = (name) => read("skills", name, "SKILL.md").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
-const docs = ["skills", "agents", "docs/harness"].flatMap((dir) =>
-  fs.readdirSync(path.join(root, dir), { recursive: true }).filter((f) => f.endsWith(".md")).map((f) => path.join(dir, f)));
+const docs = fs.readdirSync(path.join(root, "skills"), { recursive: true }).filter((f) => f.endsWith(".md")).map((f) => path.join("skills", f));
 
 test("every skill has its folder's name, a description and its licence", () => {
   for (const name of skills) {
@@ -37,9 +36,19 @@ test("skills called through the Skill tool exist and may be called by the agent"
     }
 });
 
-test("no skill points to a name that was merged, renamed or left out", () => {
-  const gone = /(?<=[`*/])(architect|interrogate|bro|reflect|poteto-help|setup-pstack|ask-matt|setup-matt-pocock-skills|code-review|statechart|make-bot-ui|ketchup-video|(create|maintain)-formal-verification-skill)(?=[`*])/;
-  for (const doc of docs) assert.doesNotMatch(read(doc), gone, doc);
+test("no skill points to a skill or a Cursor feature that is not in the pack", () => {
+  const gone = "architect interrogate bro reflect poteto-help poteto-mode setup-pstack ask-matt setup-matt-pocock-skills code-review arena swarm figure-it-out automate-me benchmark-checklist show-me-your-work ketchup recall reframe sharpen in-your-own-words no-comments no-prose technical-writing teach triage wayfinder wizard to-questionnaire statechart deslop".split(" ");
+  const name = new RegExp(`[\`*]/?(${gone.join("|")}|principle-[\\w-]+)[\`*]`);
+  for (const doc of docs) {
+    assert.doesNotMatch(read(doc), name, doc);
+    assert.doesNotMatch(read(doc), /\.cursor\/|AskQuestion|subagent_type|pstack-models|principle skill/, doc);
+  }
+});
+
+test("every step that builds or fixes reaches the project's real-app check", () => {
+  for (const name of ["implement", "diagnosing-bugs", "deep-review"]) assert.match(read("skills", name, "SKILL.md"), /\.claude\/skills\/verify-\*\/SKILL\.md/, name);
+  assert.match(read("skills", "implement-spec", "SKILL.md"), /"Prove it works" in `\.\.\/implement\/SKILL\.md`/);
+  assert.match(read("skills", "implement", "SKILL.md"), /^## Prove it works$/m);
 });
 
 test("the notices of all three authors are in the pack", () => {
