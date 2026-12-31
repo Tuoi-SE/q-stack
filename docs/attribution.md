@@ -37,7 +37,7 @@ All skill text and code in Q-Stack was written for Q-Stack. These ideas came fro
 | Compare two different designs, judged by what callers must know | Lauren Tan, `architect` | q-plan |
 | Expected values from an independent source; mocks copied from real answers | Matt, `tdd` | q-build, q-review |
 | Cover current behaviour before refactoring | Lauren Tan, refactoring playbook | q-build |
-| Break the code to prove the check notices | Matt, `setup-ts-deep-modules`, `diagnosing-bugs` | qcheck `prove` |
+| Break the code to prove the check notices | Matt, `setup-ts-deep-modules`, `diagnosing-bugs` | qcheck `prove`, break-it |
 | No theory before a command that shows the bug; several falsifiable causes; tagged logs | Matt, `diagnosing-bugs` | q-debug |
 | Fix where the value first goes wrong; question the assumption shared by failed fixes | Lauren Tan, `principle-fix-root-causes`, `principle-attack-the-premise` | q-debug |
 | Review requirements separately, in a fresh context | Matt, `code-review` | q-review |

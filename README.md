@@ -8,11 +8,31 @@
 
 Coding agents are quick to say "done". Sometimes the tests they wrote pass and the app still doesn't work.
 
-Q-Stack is a small Claude Code plugin for that problem: five skills, one check script and one hook. The skills tell the agent how to work. The script decides whether the work counts as verified, so you don't have to take the agent's word for it.
+Q-Stack is a small set of Claude Code skills for that problem. Start with one that needs no setup. The full plugin adds a check script and a hook, so you don't have to take the agent's word for it.
 
 **[Đọc bằng tiếng Việt](HUONG-DAN.md)**
 
-## Setup
+## Try one skill first
+
+```bash
+npx skills@latest add Tuoi-SE/q-stack --skill break-it
+```
+
+Open your project and type `/break-it`. It plants realistic bugs in a temporary copy, runs your tests on each one, and shows you what got through. Your project isn't touched.
+
+This is from our sample API, where both tests pass (three of the nine rows, shortened):
+
+> **The tests missed 9 of 10 bugs.**
+>
+> | Planted bug | What a user gets |
+> |---|---|
+> | Columns swapped when saving an order | Buying 2 Coffee is saved as 1 Tea, though the reply looks right |
+> | Order looked up by product ID instead of order ID | An order that was just created returns "not found" |
+> | Seed data overwrites existing rows | Every restart or release resets Coffee stock to 10, so you can sell goods you don't have |
+
+It's a shortcut, not a new ability. When we asked Claude Sonnet 5.6 in plain words whether the tests could be trusted, it also planted bugs and reached the same verdict. The skill saves you from having to remember to ask, and puts the answer in one table. Those trials were one run each on one small app.
+
+## Set up the whole plugin
 
 **1. Install the plugin**
 
@@ -103,16 +123,25 @@ You approve the plan. Then [`q-build`](skills/q-build/SKILL.md) builds it in sma
 
 ## Does it work?
 
-We don't know yet whether it beats working without it.
+**We have not seen a benefit over plain Claude Code yet.**
 
-So far it has been tried on one small API with Claude Sonnet. It found the planted bug, fixed it, and added a stock feature that passed 20 checks the agent never saw, including 40 orders at the same moment. That shows it can work. It isn't a comparison, and one app isn't evidence.
+In a first round, Claude Sonnet 5.6 built four features on a small API, once per setup. Hidden checks judged the result:
 
-A comparison with plain Claude Code comes next. The results will be published here whatever they say.
+| Setup | Correct | Cost per run | Time per run |
+|---|---|---|---|
+| Plain Claude Code | 4 of 4 | $0.19 | 0.7 min |
+| One extra sentence asking for proof | 4 of 4 | $0.21 | 0.9 min |
+| Q-Stack | 4 of 4 | $0.82 | 2.9 min |
+
+Every run was right, so there was nothing to improve, and Q-Stack cost about four times as much. The tasks were too easy to tell the setups apart. [The plan and the raw results](https://github.com/Tuoi-SE/q-stack/blob/bench/pilot/bench/README.md) are public.
+
+The next round needs harder tasks, best taken from real failures. [Send us yours](#contributing).
 
 ## Reference
 
 | Skill | Use it for | Who can start it |
 |---|---|---|
+| [`break-it`](skills/break-it/SKILL.md) | Finding out which bugs your tests miss. Needs no setup | You or the agent |
 | [`q-init`](skills/q-init/SKILL.md) | Setting up a project, once | You |
 | [`q-plan`](skills/q-plan/SKILL.md) | A new feature or an unclear request | You or the agent |
 | [`q-build`](skills/q-build/SKILL.md) | Writing or changing code. Enough on its own for small work | You or the agent |

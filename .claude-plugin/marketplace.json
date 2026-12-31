@@ -2,5 +2,5 @@
   "name": "q-stack",
   "description": "Q-Stack for Claude Code.",
   "owner": { "name": "Tuoi-SE", "url": "https://github.com/Tuoi-SE" },
-  "plugins": [{ "name": "q-stack", "source": "./", "description": "Five engineering skills and a check script that keep an AI agent from calling unfinished work done." }]
+  "plugins": [{ "name": "q-stack", "source": "./", "description": "Engineering skills and a check script that keep an AI agent from calling unfinished work done." }]
 }

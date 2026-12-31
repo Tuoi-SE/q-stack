@@ -1,8 +1,20 @@
 # Dùng Q-Stack cho dự án của bạn
 
-Q-Stack gồm 5 lệnh cho Claude Code và một script tên `qcheck`. Mục đích chính: **không để agent báo "xong" khi app vẫn lỗi.**
+Q-Stack gồm 6 lệnh cho Claude Code và một script tên `qcheck`. Mục đích chính: **không để agent báo "xong" khi app vẫn lỗi.**
 
 **Chưa có số liệu nào cho thấy Q-Stack tốt hơn khi không dùng.** Đây là bản đầu tiên, mới thử trên một API mẫu.
+
+## Thử nhanh một lệnh, không cần cài đặt dự án
+
+```bash
+npx skills@latest add Tuoi-SE/q-stack --skill break-it
+```
+
+Mở dự án rồi gõ `/break-it`. Nó cài lỗi giả vào một **bản sao tạm**, chạy test của bạn với từng lỗi, rồi cho bạn thấy lỗi nào lọt qua. Dự án thật không bị đụng tới.
+
+Đây là lối tắt, không phải khả năng mới: hỏi thẳng Claude "test này có đáng tin không?" cũng cho kết luận tương tự trên API mẫu.
+
+Phần còn lại của trang này nói về cả bộ.
 
 ## Cần có
 
@@ -29,6 +41,7 @@ Sau đó mở phiên Claude Code mới trong thư mục dự án của bạn.
 
 | Khi nào | Gõ |
 |---|---|
+| Muốn biết test có bắt được lỗi không | `/q-stack:break-it` |
 | Lần đầu trong dự án | `/q-stack:q-init` |
 | Thêm tính năng, hoặc yêu cầu chưa rõ | `/q-stack:q-plan` rồi mô tả điều bạn muốn |
 | Làm một việc nhỏ, đã rõ | `/q-stack:q-build` rồi mô tả |
