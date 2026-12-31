@@ -86,7 +86,7 @@ Measured on version 0.3, before the steps had their own commands. Claude Sonnet 
 
 A separate script checked every result on a database made by the old code. The crash: when four servers start at once on one database, some die with `database is locked`. It happened in 6 to 8 of 10 rounds without `flow`, and in none with it. The review step found it.
 
-These are few runs on one small app, so read them as a first look, not as proof. For small, clear work, plain Claude Code is the better deal. We haven't tested unclear requests, large work or a real project.
+These are few runs on one small app, so read them as a first look, not as proof. For small, clear work, plain Claude Code is the better deal. On version 0.4 we typed all seven steps once, for a feature split into two tickets. The result passed a separate check, and each step named the right next one. We haven't tested a real project, `build-all`, or `open-pr` with a real remote.
 
 An [independent test](https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse) of the two original packs on 15 bug fixes found no clear gain either. It ran without a person, and much of what these skills do is ask you questions. What people praise most is the questioning, for making them say what they want before anything is built. To try only that, run `/q-stack:grill-me`.
 
