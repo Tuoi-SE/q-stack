@@ -47,7 +47,7 @@ Có bảy bước, mỗi bước một lệnh. Bước 1 đến 3 là của Matt
 
 Cuối mỗi bước luôn có hai dòng này:
 
-> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ▶ build 2/5 · prove · review · open-pr
+> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ▶ build 2/5 · prove · review · open-pr<br>
 > **Next:** `/q-stack:build 02`
 
 `✓` là đã xong, `▶` là bước kế tiếp, `–` là bước được bỏ qua. Dòng `Next` là lệnh cần gõ tiếp. Khi quay lại sau vài ngày hoặc mở phiên mới, gõ `/q-stack:where`: nó xem nhánh, việc và pull request rồi báo bạn đang ở đâu.
