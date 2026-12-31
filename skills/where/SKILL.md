@@ -10,7 +10,7 @@ license: "MIT. Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Lauren Tan. Fu
 
 ## 1. Find the step
 
-Look, don't guess. Read the last **Q-Stack** line in this conversation, then check it against what exists: the branch and its commits (`git status`, `git log`), the spec and tickets in the tracker (`docs/agents/issue-tracker.md` says where), and the pull request. A step counts as done only when you can point at its result. `prove` leaves its result in the conversation, a ticked ticket or the pull request; with none of them, it is not done.
+Look, don't guess. Read the last **Q-Stack** line in this conversation, then check it against what exists: the branch and its commits (`git status`, `git log`), the spec and tickets in the tracker (`docs/agents/issue-tracker.md` says where), and the pull request. A step counts as done only when you can point at its result. `prove` leaves its result in the conversation, a ticked ticket or the pull request, and `review` in the conversation or the pull request. With none of them, it is not done.
 
 Reply with these lines, then one sentence on what you saw. Mark a finished step `✓`, the next one `▶`, and a skipped one `–`. Name the ticket when there is one, such as `build 2/5`.
 

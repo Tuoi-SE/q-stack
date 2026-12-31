@@ -23,7 +23,7 @@ Once done, commit your work to the current branch.
 
 ## Where you are
 
-End your reply with these two lines. Mark a finished step `✓`, the next one `▶`, and a skipped one `–`. Name the ticket when there is one, such as `build 2/5`.
+End your reply with these two lines. `▶` is the next step. In place of `{✓ or –}` put `✓` only when that step was really done, here or in the tracker, and `–` when it was skipped. Name the ticket when there is one, such as `build 2/5`.
 
-> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ✓ build · ▶ prove · review · open-pr
+> **Q-Stack** {✓ or –} grill · {✓ or –} spec · {✓ or –} tickets · ✓ build · ▶ prove · review · open-pr
 > **Next:** `/q-stack:prove`

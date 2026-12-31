@@ -61,7 +61,7 @@ test("every step says its number, shows where you are and names the next command
   steps.forEach((step, i) => {
     const text = read("skills", step, "SKILL.md");
     assert.match(header(step), new RegExp(`^description: "Step ${i + 1} of 7\\. `, "m"), step);
-    const line = steps.map((s, k) => (k <= i ? "✓ " : k === i + 1 ? "▶ " : "") + s).join(" · ");
+    const line = steps.map((s, k) => (k < i ? "{✓ or –} " : k === i ? "✓ " : k === i + 1 ? "▶ " : "") + s).join(" · ");
     assert.ok(text.includes(`> **Q-Stack** ${line}\n> **Next:** `), step);
     if (steps[i + 1]) assert.ok(text.split("> **Next:** ")[1].includes(`/q-stack:${steps[i + 1]}`), step);
   });
