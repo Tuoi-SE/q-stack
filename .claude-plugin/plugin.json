@@ -1,10 +1,21 @@
 {
   "name": "q-stack",
-  "version": "0.1.0",
-  "description": "Five engineering skills and a check script that keep an AI agent from calling unfinished work done.",
-  "author": { "name": "Tuoi-SE", "url": "https://github.com/Tuoi-SE" },
+  "version": "0.3.0",
+  "description": "Matt Pocock's skills and Lauren Tan's pstack combined into one set for Claude Code, with the overlapping skills merged.",
+  "author": {
+    "name": "Tuoi-SE",
+    "url": "https://github.com/Tuoi-SE"
+  },
   "homepage": "https://github.com/Tuoi-SE/q-stack",
   "repository": "https://github.com/Tuoi-SE/q-stack",
   "license": "MIT",
-  "keywords": ["testing", "verification", "tdd", "debugging", "code-review"]
+  "keywords": [
+    "skills",
+    "engineering",
+    "tdd",
+    "debugging",
+    "code-review",
+    "grilling",
+    "pstack"
+  ]
 }
