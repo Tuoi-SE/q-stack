@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-labelledby="t d">
+  <title id="t">Q-Stack</title>
+  <desc id="d">An agent says all tests pass. The real endpoint returns 500. Q-Stack reports: not verified.</desc>
+  <rect x=".5" y=".5" width="839" height="329" rx="12" fill="#0f1419" stroke="#2d3640"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <g fill="#3a4550"><circle cx="24" cy="24" r="6"/><circle cx="44" cy="24" r="6"/><circle cx="64" cy="24" r="6"/></g>
+    <text x="32" y="78" fill="#7d8b99">agent</text>
+    <text x="112" y="78" fill="#e6edf3">Done! I added the endpoint and all tests pass.</text>
+    <text x="32" y="124" fill="#7d8b99">you</text>
+    <text x="112" y="124" fill="#e6edf3">curl -X POST localhost:3000/orders</text>
+    <text x="112" y="152" fill="#ff7b72">500 Internal Server Error</text>
+    <line x1="32" y1="182" x2="808" y2="182" stroke="#2d3640"/>
+    <text x="32" y="220" fill="#7d8b99">qcheck</text>
+    <text x="112" y="220" fill="#7ee787">PASS</text><text x="172" y="220" fill="#e6edf3">unit</text>
+    <text x="112" y="248" fill="#ff7b72">FAIL</text><text x="172" y="248" fill="#e6edf3">api</text><text x="222" y="248" fill="#7d8b99">table orders has no column named quantity</text>
+    <text x="112" y="290" fill="#ffa657" font-weight="700">NOT VERIFIED</text>
+  </g>
+</svg>
