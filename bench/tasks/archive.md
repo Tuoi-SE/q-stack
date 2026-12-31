@@ -1,0 +1,1 @@
+Add `DELETE /products/:id`. It returns 204. From then on the product is missing from `GET /products` and ordering it returns 404, but existing orders for it can still be read. Deleting an unknown or already deleted product returns 404.

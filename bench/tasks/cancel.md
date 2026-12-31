@@ -1,0 +1,1 @@
+Add `POST /orders/:id/cancel`. It returns 200 with the order and puts its quantity back into stock. Orders get a `status`, `"active"` or `"cancelled"`, shown by the cancel response and by `GET /orders/:id`. Cancelling an order that is already cancelled returns 409 and changes nothing. An unknown order returns 404.

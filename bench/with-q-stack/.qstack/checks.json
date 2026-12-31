@@ -1,0 +1,6 @@
+{
+  "checks": [
+    { "id": "unit", "run": "npm test" },
+    { "id": "api", "run": "node --test test/api/*.test.ts", "real": true, "timeout": 60 }
+  ]
+}
