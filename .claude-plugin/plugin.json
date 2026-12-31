@@ -1,0 +1,10 @@
+{
+  "name": "q-stack",
+  "version": "0.1.0",
+  "description": "Five engineering skills and a check script that keep an AI agent from calling unfinished work done.",
+  "author": { "name": "Tuoi-SE", "url": "https://github.com/Tuoi-SE" },
+  "homepage": "https://github.com/Tuoi-SE/q-stack",
+  "repository": "https://github.com/Tuoi-SE/q-stack",
+  "license": "MIT",
+  "keywords": ["testing", "verification", "tdd", "debugging", "code-review"]
+}
