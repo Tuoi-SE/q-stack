@@ -2,6 +2,7 @@
 name: explain
 description: "Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 license: "MIT. Copyright (c) 2026 Lauren Tan. Full text in THIRD_PARTY_NOTICES.md"
 ---
 

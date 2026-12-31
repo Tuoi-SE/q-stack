@@ -1,6 +1,8 @@
 ---
 name: codebase-design
 description: Shared vocabulary for designing deep modules, and the sketch to make before code. Use when the user says "architect this", wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+user-invocable: false
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 license: "MIT. Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Lauren Tan. Full text in THIRD_PARTY_NOTICES.md"
 ---
 

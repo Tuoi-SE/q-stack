@@ -2,6 +2,7 @@
 name: improve-codebase-architecture
 description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
 disable-model-invocation: true
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/skills/**)
 license: "MIT. Copyright (c) 2026 Matt Pocock. Full text in THIRD_PARTY_NOTICES.md"
 ---
 

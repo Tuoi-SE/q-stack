@@ -1,6 +1,6 @@
 ---
-name: deep-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?) and Break (can an adversary make it fail, proven by a run?). Runs the reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, asks to \"review since X\", or says \"interrogate\", \"challenge this\", \"stress test this code\" or \"tear this apart\"."
+name: review
+description: "Step 6 of 7. Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Standards (does the code follow this repo's documented coding standards?), Spec (does the code match what the originating issue/spec asked for?) and Break (can an adversary make it fail, proven by a run?). Runs the reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, asks to \"review since X\", or says \"interrogate\", \"challenge this\", \"stress test this code\" or \"tear this apart\"."
 license: "MIT. Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Lauren Tan. Full text in THIRD_PARTY_NOTICES.md"
 ---
 
@@ -14,13 +14,13 @@ Report the findings. Do not apply fixes.
 
 All axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-q-stack`.
+The issue tracker should have been provided to you. If not, tell the user to run `/q-stack:setup`.
 
 ## Process
 
 ### 1. Pin the fixed point
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, use the default branch and say so. Ask when you are on it.
 
 The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
@@ -104,3 +104,10 @@ A change can pass one axis and fail another:
 - Code that reads well and matches the spec but returns the wrong result when run → **Standards and Spec pass, Break fails.**
 
 Reporting them separately stops one axis from masking another.
+
+## Where you are
+
+End your reply with these two lines. Mark a finished step `✓`, the next one `▶`, and a skipped one `–`. Name the ticket when there is one, such as `build 2/5`.
+
+> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ✓ build · ✓ prove · ✓ review · ▶ open-pr
+> **Next:** `/q-stack:open-pr`. With findings worth fixing, `/q-stack:build` with those findings, then `/q-stack:prove`.

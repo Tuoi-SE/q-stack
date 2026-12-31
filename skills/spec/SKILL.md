@@ -1,13 +1,13 @@
 ---
-name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+name: spec
+description: "Step 2 of 7. Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 license: "MIT. Copyright (c) 2026 Matt Pocock. Full text in THIRD_PARTY_NOTICES.md"
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-q-stack`.
+The issue tracker should have been provided to you. If not, tell the user to run `/q-stack:setup`.
 
 ## Process
 
@@ -74,3 +74,10 @@ A description of the things that are out of scope for this spec.
 Any further notes about the feature.
 
 </spec-template>
+
+## Where you are
+
+End your reply with these two lines. Mark a finished step `✓`, the next one `▶`, and a skipped one `–`. Name the ticket when there is one, such as `build 2/5`.
+
+> **Q-Stack** ✓ grill · ✓ spec · ▶ tickets · build · prove · review · open-pr
+> **Next:** `/q-stack:tickets`

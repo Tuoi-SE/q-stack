@@ -1,6 +1,6 @@
 # 3. One flow, and only the skills it needs
 
-Date: 2026-12-31. Status: accepted for version 0.3. Narrows [decision 2](0002-combine-the-two-packs.md).
+Date: 2026-12-31. Status: accepted for version 0.3. Narrows [decision 2](0002-combine-the-two-packs.md). Names and steps changed in [decision 4](0004-one-command-per-step.md).
 
 ## Context
 

@@ -12,22 +12,38 @@ Matt's skills are strong before the code: they question you, write the spec and 
 
 ## The workflow
 
-```
-/q-stack:flow Orders can carry an optional note of up to 200 characters.
-```
+Seven steps, one command each. Steps 1 to 3 are Matt's. From step 5 on, most of it is Lauren's.
 
-It picks the size of the work, runs the steps that size needs, and stops for you three times.
+| | Type | What happens | From |
+|---|---|---|---|
+| 1 | `/q-stack:grill <idea>` | It questions you until the idea is clear. **You confirm.** | Matt |
+| 2 | `/q-stack:spec` | Writes down what was agreed | Matt |
+| 3 | `/q-stack:tickets` | Splits it into small tickets in order. **You approve.** | Matt |
+| 4 | `/q-stack:build <ticket or request>` | Shape first, then tests, then code. For a bug: one failing command, then the cause | Both |
+| 5 | `/q-stack:prove` | Drives your real app. Passing tests are not enough | Lauren |
+| 6 | `/q-stack:review` | Checks your standards and the spec (Matt), and tries to break the change (Lauren) | Both |
+| 7 | `/q-stack:open-pr` | Looks for damage elsewhere, opens the pull request. **You merge.** | Both |
 
-| Step | What happens | From | Small | Medium | Large |
-|---|---|---|---|---|---|
-| 1. Understand | It questions you until the idea is clear. **You confirm.** | Matt | | ✓ | ✓ |
-| 2. Split | A spec, then small tickets in order. **You approve.** | Matt | | | ✓ |
-| 3. Build | Sketch the shape, then tests first. For a bug: one failing command, then the cause | Both | ✓ | ✓ | ✓ |
-| 4. Prove | Drives your real app. Passing tests are not enough | Lauren | ✓ | ✓ | ✓ |
-| 5. Review | Checks your standards and the spec, and tries to break the change | Both | if risky | ✓ | ✓ |
-| 6. Hand over | Looks for damage elsewhere, opens the pull request. **You merge.** | Both | ✓ | ✓ | ✓ |
+Every step ends by showing where you are and what to type next:
 
-Small means one or two files with an obvious approach. Large means several sessions. Risky means it changes money, sign-in, or data that is already stored.
+> **Q-Stack** ✓ grill · ✓ spec · ✓ tickets · ▶ build 2/5 · prove · review · open-pr
+> **Next:** `/q-stack:build 02`
+
+`✓` is finished, `▶` is next, `–` is skipped.
+
+Lost, or back after a break? `/q-stack:where` looks at your branch, tickets and pull request, and shows the same line.
+
+**You don't need all seven every time.**
+
+| Work | Steps |
+|---|---|
+| Small: one or two files with an obvious approach | build → prove → open-pr |
+| Medium: fits in one session | grill → build → prove → review → open-pr |
+| Large: several sessions | All seven, with build and prove once per ticket. `/q-stack:build-all` does every ticket in one run |
+
+Add `review` to small work that changes money, sign-in, or data that is already stored.
+
+**To have it run the steps for you**, type `/q-stack:flow <request>`. It picks the size and stops for you three times: the shared understanding, the split, and the merge. It shows where you are when it stops, not always in between. To watch every step, type them yourself.
 
 ## Setup
 
@@ -41,16 +57,16 @@ claude plugin install q-stack@q-stack
 Then open your project in a new session and run this once:
 
 ```
-/q-stack:setup-q-stack
+/q-stack:setup
 ```
 
-It asks where your issues live, and offers to build a skill that drives your real app. Say yes to that: step 4 depends on it. Install the whole plugin rather than single skills, because they read each other's files.
+It asks where your issues live, and offers to build a skill that drives your real app. Say yes to that: step 5 depends on it. Install the whole plugin rather than single skills, because they read each other's files.
 
 ## The other skills
 
-`/q-stack:ask-q-stack` tells you which one fits.
+`/q-stack:where` lists them all.
 
-- **One step at a time:** `grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `implement-spec`, `diagnosing-bugs`, `deep-review`, `blast-radius`
+- **Bugs and risk:** `diagnosing-bugs`, `blast-radius`
 - **After a build:** `retro`, `correct`, `improve-codebase-architecture`, `maintain-verification-skill`
 - **Understand code:** `how`, `why`, `explain`
 - **Any time:** `grill-me`, `prototype`, `research`, `wait-what`, `handoff`, `unslop`, `typescript-best-practices`
@@ -59,7 +75,7 @@ It asks where your issues live, and offers to build a skill that drives your rea
 
 **On a small, clear task it costs about five times as much and gets the same answer.** What the extra money bought in our trial was one more bug found.
 
-Claude Sonnet 5.6 added an order note to a small orders API. The obvious database change passes the unit tests and crashes the app on its second start, and nothing in the task said so.
+Measured on version 0.3, before the steps had their own commands. Claude Sonnet 5.6 added an order note to a small orders API. The obvious database change passes the unit tests and crashes the app on its second start, and nothing in the task said so.
 
 | | Runs | Correct | Also fixed a crash already in the app | Cost | Time |
 |---|---|---|---|---|---|
@@ -81,7 +97,7 @@ An [independent test](https://relai.ai/blog/1-2m-github-stars-6-skills-most-made
 
 ## Contributing
 
-`node --test tests/*.test.mjs` checks that no skill points to something that isn't there, and that every step that builds or fixes reaches the real app. Decisions are in [docs/decisions](docs/decisions).
+`node --test tests/*.test.mjs` checks that no skill points to something that isn't there, that every step that builds or fixes reaches the real app, and that every step names the next one. Decisions are in [docs/decisions](docs/decisions).
 
 ## Licence
 

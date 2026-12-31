@@ -7,6 +7,7 @@ metadata:
     author: Dex Horthy
     organisation: Humanlayer
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+user-invocable: false
 license: "MIT. Copyright (c) 2026 Matt Pocock. Copyright (c) 2026 Lauren Tan. Copyright (c) 2026 HumanLayer. Full text in THIRD_PARTY_NOTICES.md"
 ---
 
